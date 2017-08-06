@@ -9,7 +9,12 @@ Note: Miner may support other pools, but was not yet tested on them.
 ### Siacoin
 - [x] Siamining
 - [x] Nicehash
-- [ ] Nanopool - Currently not supported
+- [ ] Nanopool - Currently not supported (pool uses outdated protocol, and will be changing to new one soon)
+### Signatum
+- [x] suprnova
+- [x] pool.mn
+- [x] aikapool
+- [ ] zpool - not tested, might work
 
 # CPU
 ### Monero
