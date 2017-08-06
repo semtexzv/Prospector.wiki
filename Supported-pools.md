@@ -2,15 +2,15 @@ These are pools on which this miner was tested, and should support.
 Note: Miner may support other pools, but was not yet tested on them.
 
 # GPU
-### Ethereum
+### Ethereum [eth]
 - [x] Nicehash
 - [x] Nanopool
 - [x] Ethermine
-### Siacoin
+### Siacoin [sia]
 - [x] Siamining
 - [x] Nicehash
 - [ ] Nanopool - Currently not supported (pool uses outdated protocol, and will be changing to new one soon)
-### Signatum
+### Signatum [sigt]
 - [x] suprnova
 - [x] pool.mn
 - [x] aikapool
