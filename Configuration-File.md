@@ -1,58 +1,55 @@
-Prospector does not use command-line flags for configuration. Instead, it uses one JSON file that contains 
-all configuration information.
+Prospector does not use command-line flags for configuration. It uses TOML file.
 
 This file is automatically created in working directory of the miner if it doesn't yet exist. Default 
-file name is `config.json`.
+file name is `config.toml`.
 
 # File format 
 Generated configuration file looks something like this: 
 ```
-{
-  "pools": {
-    "eth": {
-      "url": "stratum+tcp://daggerhashimoto.eu.nicehash.com:3353/",
-      "username": "18FcsT6g5FtrFwXiWsxCZ1M3fbKfdG531W",
-      "password": "x"
-    },
-    "xmr": {
-      "url": "stratum+tcp://cryptonight.eu.nicehash.com:3355/",
-      "username": "18FcsT6g5FtrFwXiWsxCZ1M3fbKfdG531W",
-      "password": "x"
-    },
-    "sia": {
-      "url": "stratum+tcp://sia.eu.nicehash.com:3360/",
-      "username": "18FcsT6g5FtrFwXiWsxCZ1M3fbKfdG531W",
-      "password": "x"
-    }
-  },
-  "gpu-coin": "sia",
-  "cpu-coin": "xmr",
-  "gpus": {
-    "(0:0)": {
-      "enabled": true,
-      "label": "GeForce GTX 1070"
-    },
-    "(0:1)": {
-      "enabled": true,
-      "label": "GeForce GTX 1070"
-    }
-  },
-  "cpu": {
-    "enabled": false,
-    "label": "CPU"
-  }
-}
+[general]
+gpu-coin = "sia"
+cpu-coin = "xmr"
+default-username = "18FcsT6g5FtrFwXiWsxCZ1M3fbKfdG531W"
+default-password = "x"
+
+[pools.eth]
+url = "stratum+tcp://daggerhashimoto.eu.nicehash.com:3353/"
+
+[pools.sia]
+url = "stratum+tcp://sia.eu.nicehash.com:3360/"
+
+[pools.sigt]
+url = "stratum+tcp://sigt.suprnova.cc:7106/"
+username = "semtexzv.test"
+password = "test"
+
+[pools.xmr]
+url = "stratum+tcp://cryptonight.eu.nicehash.com:3355/"
+
+[gpus.0-0]
+enabled = true
+
+[gpus.1-0]
+enabled = true
+label = "Ellesmere"
+
+
+[cpu]
+enabled = false
+label = "CPU"
+
 ```
 
 This file has several sections
 
-- `pools` : Contains pool URL, username and password for each coin separately. Coins are identified by lowercase abbreviations like 'eth', 'btc', 'sia'.
+- `general` : contains general information about the miner, what coins should be mined on GPU and CPU respectively, 
+and default username and password, that will be used, if there are none provided in pool specification
 
-- `gpu-coin`, 'cpu-coin' : is used to select, which coin the miner will start to mine upon launch.
+- `pools.<coin>` : Specifies pool information for specific coin. This entry MUST contain `url` entry, and can contain
+`username` and `password` entries.
 
-- `gpus` : Contains configuration for each GPU, Currently, this configuration is only used to enable/disable individual gpus. Information about GPUS on the system can be retrieved by running `prospector list-devices -v`
-
-- `cpu` : Is used to enable/disable CPU mining.
+- `gpus.<id>` : Specifies information about specific GPU, and must contain `enabled` entry.
+- `cpu` : Specifies information about CPU mining , must contain `enabled` entry.
 
 ## Editing configuration file
 Prior to starting miner, the user should make several changes to this file. 
