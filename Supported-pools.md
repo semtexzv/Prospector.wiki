@@ -7,10 +7,11 @@ Note: Miner may support other pools, but was not yet tested on them.
 - [x] Nanopool
 - [x] Ethermine
 ### Siacoin [sia]
-- [x] Siamining
 - [x] Nicehash
+- [x] Siamining
 - [ ] Nanopool - Currently not supported (pool uses outdated protocol, and will be changing to new one soon)
 ### Signatum [sigt]
+- [x] Nicehash
 - [x] suprnova
 - [x] pool.mn
 - [x] aikapool
