@@ -18,7 +18,7 @@ Note: Miner may support other pools, but was not yet tested on them.
 - [ ] zpool - not tested, might work
 ### ZCash [zec] 
 - [x] Nicehash
-Other pools were not tested.
+- [ ] Other pools were not yet tested
 # CPU
 ### Monero
 - [x] Nicehash
