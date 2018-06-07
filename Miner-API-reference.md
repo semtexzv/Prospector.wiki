@@ -1,4 +1,4 @@
-Miner now contains simple api. Upon start, it will listen onb `localhost:42000`. This base url will be used for future web client bundled with miner. JSON-REST API can be found at path `/api/v0`.
+Miner now contains simple api. Upon start, it will listen on `localhost:42000`, port can be modified in configuration file . This base url will be used for future web client bundled with miner. JSON-REST API can be found at path `/api/v0`.
 
 Currently, this api only provides 2 calls:
 
